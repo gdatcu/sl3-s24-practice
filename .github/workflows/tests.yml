@@ -1,0 +1,71 @@
+name: hapifyMe S24 (UI + API)
+
+on:
+  push:
+    branches: [ "main" ]
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # Testele corectate (dupa Human Review): trebuie sa fie verzi
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v7
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v6
+        with:
+          java-version: '21'
+          distribution: 'temurin'
+          cache: 'maven'
+
+      - name: Run UI + API tests (Chrome headless)
+        run: mvn -B clean test -Dselenide.headless=true
+
+      - name: Upload Test Report
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: test-results
+          path: |
+            target/surefire-reports/
+            build/reports/tests/
+
+  # Codul generat de AI, NECORECTAT (folderul ai-raw/). Pica intentionat, fara sa blocheze workflow-ul.
+  ai-raw:
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v7
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v6
+        with:
+          java-version: '21'
+          distribution: 'temurin'
+          cache: 'maven'
+
+      - name: "4.2 - E2E generat de AI din comentarii"
+        continue-on-error: true
+        run: |
+          mkdir -p src/test/java/ro/hapifyme/airaw
+          cp ai-raw/HapifyMeFlowTest.java src/test/java/ro/hapifyme/airaw/
+          mvn -B test -Dtest=ro.hapifyme.tests.HapifyMeFlowTest
+
+      - name: "3.6 - Test legacy refactorizat de AI"
+        continue-on-error: true
+        run: |
+          cp ai-raw/AiRefactoredProfileTest.java src/test/java/ro/hapifyme/airaw/
+          mvn -B test -Dtest=AiRefactoredProfileTest
+
+      - name: "2.6 - Codul cu greseli (compilare)"
+        continue-on-error: true
+        run: |
+          cp ai-raw/BuggyRegisterTest.java src/test/java/ro/hapifyme/airaw/
+          mvn -B test-compile
