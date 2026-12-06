@@ -21,11 +21,11 @@ public class HapifyMeFlowTest {
     public void testUserLifecycle() {
         // 1. Date de test
         String email = TestAccount.uniqueEmail();
-        String password=[REDACTED_PASSWORD]
+        String pwd = TestAccount.randomPassword();
 
         // 2. Register
         given().spec(api())
-                .body(Map.of("first_name", "AI", "last_name", "Bot", "email", email, "password", password))
+                .body(Map.of("first_name", "AI", "last_name", "Bot", "email", email, "password", pwd))
             .when()
                 .post("/auth/register")
             .then()
@@ -33,7 +33,7 @@ public class HapifyMeFlowTest {
 
         // 3. Login
         String jwtToken = given().spec(api())
-                .body(Map.of("log_email", email, "log_password", password))
+                .body(Map.of("log_email", email, "log_password", pwd))
             .when()
                 .post("/auth/login")
             .then()
