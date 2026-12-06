@@ -17,7 +17,7 @@ public class RegisterPage {
     private final SelenideElement lastName = $("input[name='reg_lname']");
     private final SelenideElement email = $("input[name='reg_email']");
     private final SelenideElement emailConfirm = $("input[name='reg_email2']");
-    private final SelenideElement password=[REDACTED_PASSWORD]
+    private final SelenideElement passwordInput = $("#reg_password");
     private final SelenideElement passwordConfirm = $("#reg_password2");
     private final SelenideElement registerButton = $("input[name='register_button']");
     private final SelenideElement emailMismatchError = $("#em_match");
@@ -33,7 +33,7 @@ public class RegisterPage {
         lastName.setValue(last);
         email.setValue(mail);
         emailConfirm.setValue(mailConfirm);
-        password.setValue(pass);
+        passwordInput.setValue(pass);
         passwordConfirm.setValue(pass);
         registerButton.click();
     }
