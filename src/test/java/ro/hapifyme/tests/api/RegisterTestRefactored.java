@@ -16,14 +16,14 @@ public class RegisterTestRefactored {
     @Test(description = "POST /auth/register cu date valide intoarce 201 si un token")
     public void registerNewUserReturns201() {
         String uniqueEmail = TestAccount.uniqueEmail();       // email unic: testul poate rula oricand
-        String generatedPassword=[REDACTED_PASSWORD]  // nimic hardcodat
+        String generatedPwd = TestAccount.randomPassword();  // nimic hardcodat
 
         String token = given().spec(api())                       // spec() seteaza si ContentType.JSON
                 .body(Map.of(
                         "first_name", "Test",
                         "last_name", "User",
                         "email", uniqueEmail,
-                        "password", generatedPassword))
+                        "password", generatedPwd))
             .when()
                 .post("/auth/register")
             .then()
