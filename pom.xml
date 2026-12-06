@@ -69,6 +69,12 @@
                 <artifactId>maven-surefire-plugin</artifactId>
                 <version>3.5.2</version>
                 <configuration>
+                    <!-- Implicit surefire ruleaza doar *Test, Test*, *Tests, *TestCase:
+                         fara linia de mai jos, clasele *TestRefactored ar fi ignorate TACIT. -->
+                    <includes>
+                        <include>**/*Test.java</include>
+                        <include>**/*TestRefactored.java</include>
+                    </includes>
                     <argLine>-Djava.net.preferIPv4Stack=true -Dfile.encoding=UTF-8</argLine>
                 </configuration>
             </plugin>
