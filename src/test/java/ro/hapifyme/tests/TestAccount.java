@@ -45,15 +45,15 @@ public final class TestAccount {
 
     public static TestAccount create() {
         String email = uniqueEmail();
-        String password=[REDACTED_PASSWORD]
+        String pwd = randomPassword();
         String token = given().spec(api())
-                .body(Map.of("first_name", "AI", "last_name", "Bot", "email", email, "password", password))
+                .body(Map.of("first_name", "AI", "last_name", "Bot", "email", email, "password", pwd))
             .when()
                 .post("/auth/register")
             .then()
                 .statusCode(201)
                 .extract().path("data.token");
-        return new TestAccount(email, password, token);
+        return new TestAccount(email, pwd, token);
     }
 
     public void close() {
